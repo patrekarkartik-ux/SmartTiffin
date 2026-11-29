@@ -1,0 +1,1368 @@
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+/* =========================================
+   1. GLOBAL SETTINGS
+========================================= */
+
+:root {
+  --green-dark: #173d2d;
+  --green: #285b39;
+  --green-main: #367344;
+  --green-light: #e9f1e2;
+  --sage: #82976b;
+  --cream: #faf8ef;
+  --white: #ffffff;
+  --text: #263d2e;
+  --muted: #7d897b;
+  --border: #e7eade;
+  --red: #dc6864;
+  --shadow: 0 8px 25px rgba(23, 61, 45, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Sans', Arial, sans-serif;
+  background: var(--cream);
+  color: var(--text);
+}
+
+button, input, select, textarea {
+  font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* =========================================
+   2. TOPBAR AND NAVIGATION
+========================================= */
+
+.topbar {
+  background: var(--green-dark);
+  color: white;
+  text-align: center;
+  padding: 9px;
+  font-size: 11px;
+  letter-spacing: 1px;
+}
+
+.header {
+  min-height: 80px;
+  padding: 0 7%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  background: #fffdf8;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  border-bottom: 1px solid var(--border);
+  box-shadow: 0 3px 12px rgba(0,0,0,0.03);
+}
+
+.logo {
+  font-size: 25px;
+  font-weight: 800;
+  color: var(--green-dark);
+}
+
+.logo span {
+  color: var(--sage);
+}
+
+.logo small {
+  display: block;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.header nav a {
+  transition: 0.2s;
+}
+
+.header nav a:hover {
+  color: var(--green-main);
+}
+
+.header-button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 8px;
+  padding: 12px 23px;
+  font-weight: 700;
+  transition: 0.25s;
+}
+
+.header-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+/* =========================================
+   3. HOME PAGE HERO
+========================================= */
+
+.hero {
+  min-height: 570px;
+  display: flex;
+  align-items: center;
+  color: white;
+  background:
+    linear-gradient(90deg, #142f23ed, #142f2380, #142f2315),
+    url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1800")
+    center/cover;
+}
+
+.hero-content {
+  width: 86%;
+  max-width: 1150px;
+  margin: auto;
+  padding: 65px 0;
+}
+
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 2px;
+  font-weight: bold;
+  color: #d9e8c9;
+}
+
+.eyebrow.dark {
+  color: var(--sage);
+}
+
+.hero h1 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(45px, 6vw, 75px);
+  line-height: 1.08;
+  margin: 22px 0;
+}
+
+.hero h1 em,
+.feature h2 em {
+  color: #d9e8c9;
+  font-weight: 500;
+}
+
+.hero-content > p {
+  max-width: 470px;
+  line-height: 1.8;
+  font-size: 14px;
+  color: #e3e9df;
+  margin-bottom: 25px;
+}
+
+/* =========================================
+   4. SEARCH BOX
+========================================= */
+
+.search-box {
+  background: white;
+  color: var(--text);
+  max-width: 680px;
+  padding: 9px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+  box-shadow: var(--shadow);
+}
+
+.search-location {
+  flex: 1;
+  padding: 7px 12px;
+  min-width: 0;
+}
+
+.search-location label,
+.meal-select label {
+  display: block;
+  font-size: 9px;
+  color: var(--muted);
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 7px;
+}
+
+.search-location input {
+  border: 0;
+  outline: 0;
+  width: 100%;
+  font-size: 12px;
+  color: var(--text);
+}
+
+.meal-select {
+  border-left: 1px solid #ddd;
+  padding: 5px 15px;
+}
+
+.meal-select select {
+  border: 0;
+  color: var(--text);
+  background: white;
+  font-size: 12px;
+}
+
+.search-box > button {
+  background: var(--green);
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 17px;
+  font-size: 11px;
+  font-weight: bold;
+  white-space: nowrap;
+}
+
+.search-box > button:hover {
+  background: var(--green-dark);
+}
+
+.trust {
+  margin-top: 22px;
+  font-size: 11px;
+  color: #f2d59c;
+}
+
+/* =========================================
+   5. BENEFITS
+========================================= */
+
+.benefits {
+  max-width: 1150px;
+  margin: auto;
+  padding: 30px 10px;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.benefits div {
+  font-size: 24px;
+}
+
+.benefits b,
+.benefits small {
+  display: block;
+}
+
+.benefits b {
+  font-size: 11px;
+  margin-top: 8px;
+}
+
+.benefits small {
+  font-size: 10px;
+  color: #8a9385;
+  margin-top: 5px;
+}
+
+/* =========================================
+   6. COMMON SECTIONS
+========================================= */
+
+.section {
+  max-width: 1150px;
+  width: 88%;
+  margin: auto;
+  padding: 75px 0;
+}
+
+.section-heading {
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(30px, 4vw, 43px);
+  font-weight: 500;
+  margin-top: 14px;
+}
+
+.section-heading h2 em {
+  color: var(--sage);
+}
+
+.section-heading p {
+  font-size: 12px;
+  color: #879184;
+  margin-top: 12px;
+}
+
+.center {
+  text-align: center;
+}
+
+/* =========================================
+   7. CATEGORIES
+========================================= */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 13px;
+}
+
+.categories button {
+  padding: 20px;
+  text-align: left;
+  border: 1px solid var(--border);
+  background: white;
+  border-radius: 9px;
+  color: #354a37;
+  font-weight: 600;
+  font-size: 12px;
+  transition: 0.25s;
+}
+
+.categories button span {
+  float: right;
+}
+
+.categories button:hover {
+  background: var(--green-light);
+  border-color: var(--sage);
+  transform: translateY(-3px);
+}
+
+/* =========================================
+   8. KITCHEN CARDS
+========================================= */
+
+.kitchen-grid,
+.plan-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.kitchen-card {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  transition: 0.3s;
+  box-shadow: var(--shadow);
+}
+
+.kitchen-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 15px 30px rgba(23,61,45,0.12);
+}
+
+.kitchen-image {
+  height: 210px;
+  position: relative;
+}
+
+.kitchen-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.kitchen-image span {
+  position: absolute;
+  top: 14px;
+  left: 14px;
+  background: #edf4e5;
+  color: #42613d;
+  padding: 8px;
+  font-size: 10px;
+  border-radius: 5px;
+}
+
+.kitchen-info {
+  padding: 18px;
+}
+
+.kitchen-title {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.kitchen-title h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 20px;
+}
+
+.kitchen-title b {
+  color: #78945f;
+  font-size: 11px;
+}
+
+.kitchen-info > p {
+  color: #849080;
+  font-size: 11px;
+  margin: 12px 0;
+}
+
+.kitchen-bottom {
+  border-top: 1px solid #eee;
+  padding-top: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.kitchen-bottom button {
+  background: white;
+  color: var(--green);
+  border: 1px solid #bdcbb4;
+  border-radius: 6px;
+  padding: 9px;
+  font-size: 10px;
+}
+
+/* =========================================
+   9. FEATURE SECTION
+========================================= */
+
+.feature {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: var(--green);
+  color: white;
+}
+
+.feature-image {
+  min-height: 390px;
+  background: url("https://images.unsplash.com/photo-1547592180-85f173990554?w=1000") center/cover;
+}
+
+.feature-content {
+  align-self: center;
+  padding: 55px 10%;
+}
+
+.feature h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(37px, 4vw, 52px);
+  line-height: 1.15;
+  margin: 20px 0;
+}
+
+.feature-content p {
+  font-size: 12px;
+  line-height: 1.9;
+  color: #d8e2d6;
+  margin-bottom: 25px;
+}
+
+.feature-content a {
+  display: inline-block;
+  background: #e3e9d4;
+  color: #25452f;
+  padding: 14px 20px;
+  border-radius: 6px;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* =========================================
+   10. MEAL PLAN CARDS
+========================================= */
+
+.plan-card {
+  background: white;
+  border: 1px solid var(--border);
+  padding: 28px 23px;
+  border-radius: 12px;
+  position: relative;
+  box-shadow: var(--shadow);
+  transition: 0.3s;
+}
+
+.plan-card:hover {
+  transform: translateY(-5px);
+}
+
+.plan-card.featured {
+  border: 2px solid var(--sage);
+}
+
+.popular {
+  position: absolute;
+  top: 0;
+  right: 15px;
+  background: #e4edd9;
+  color: #45633e;
+  padding: 8px;
+  font-size: 9px;
+  font-weight: bold;
+}
+
+.plan-card h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 23px;
+  margin-bottom: 10px;
+}
+
+.plan-card > p,
+.plan-card > span {
+  font-size: 11px;
+  color: #849080;
+}
+
+.plan-card > h2 {
+  font-size: 34px;
+  color: var(--green);
+  margin: 20px 0 5px;
+}
+
+.plan-card ul {
+  list-style: none;
+  margin: 22px 0;
+}
+
+.plan-card li {
+  font-size: 11px;
+  margin: 13px 0;
+  color: #637263;
+}
+
+.plan-card > button {
+  width: 100%;
+  padding: 13px;
+  background: var(--green);
+  border: 0;
+  border-radius: 7px;
+  color: white;
+  font-size: 11px;
+  font-weight: bold;
+}
+
+/* =========================================
+   11. HOW IT WORKS
+========================================= */
+
+.how {
+  background: #f0f3e9;
+  padding: 70px 0;
+}
+
+.steps {
+  max-width: 1100px;
+  width: 88%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 35px;
+  text-align: center;
+}
+
+.steps > div > span {
+  color: var(--sage);
+  font-size: 13px;
+}
+
+.steps h3 {
+  font-family: 'Playfair Display', Georgia, serif;
+  margin: 15px 0;
+  font-size: 20px;
+}
+
+.steps p {
+  font-size: 11px;
+  line-height: 1.8;
+  color: #849080;
+}
+
+/* =========================================
+   12. QUOTE AND FOOTER
+========================================= */
+
+.quote {
+  text-align: center;
+  padding: 75px 20px;
+}
+
+.quote h2 {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: clamp(23px, 3vw, 32px);
+  max-width: 700px;
+  margin: auto;
+  color: #35513b;
+}
+
+.quote p {
+  margin-top: 20px;
+  font-size: 10px;
+  letter-spacing: 2px;
+  color: var(--sage);
+}
+
+.footer {
+  background: var(--green-dark);
+  color: white;
+  padding: 45px 8%;
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.5fr;
+  gap: 35px;
+}
+
+.footer h2,
+.footer h4 {
+  margin-bottom: 15px;
+}
+
+.footer p,
+.footer a {
+  display: block;
+  font-size: 11px;
+  color: #c5d2c3;
+  margin: 9px 0;
+}
+
+/* =========================================
+   13. TOAST
+========================================= */
+
+.toast {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 200;
+  background: var(--green-dark);
+  color: white;
+  padding: 15px 20px;
+  border-radius: 9px;
+  font-size: 12px;
+  display: flex;
+  gap: 15px;
+  align-items: center;
+  max-width: 90%;
+  box-shadow: var(--shadow);
+}
+
+.toast button {
+  background: none;
+  border: 0;
+  color: white;
+  font-size: 20px;
+}
+
+/* =========================================
+   14. ADMIN DASHBOARD
+========================================= */
+
+.dashboard-shell.admin-dashboard {
+  max-width: 1350px !important;
+  width: 94% !important;
+  margin: 35px auto !important;
+  padding: 0 0 40px !important;
+  color: var(--text);
+  font-family: 'DM Sans', sans-serif;
+}
+
+/* Main dashboard sections */
+
+.dashboard-shell.admin-dashboard > div {
+  background: #ffffff !important;
+  border: 1px solid #e8ebdf !important;
+  border-radius: 18px !important;
+  padding: 26px !important;
+  margin-bottom: 24px !important;
+  box-shadow: var(--shadow) !important;
+}
+
+/* Admin welcome section */
+
+.dashboard-shell.admin-dashboard > div:first-child {
+  background: linear-gradient(120deg, #173d2d, #477b50) !important;
+  color: white !important;
+  border: none !important;
+  padding: 32px !important;
+  border-radius: 20px !important;
+}
+
+.dashboard-shell.admin-dashboard > div:first-child h1,
+.dashboard-shell.admin-dashboard > div:first-child h2,
+.dashboard-shell.admin-dashboard > div:first-child h3 {
+  color: white !important;
+  border: none !important;
+}
+
+.dashboard-shell.admin-dashboard > div:first-child p {
+  color: #e5efdf !important;
+}
+
+/* Admin headings */
+
+.dashboard-shell.admin-dashboard h2 {
+  color: var(--green-dark);
+  font-weight: 800;
+}
+
+.dashboard-shell.admin-dashboard h3 {
+  color: var(--green-dark) !important;
+  font-size: 22px;
+  font-weight: 800;
+  padding-bottom: 13px;
+  border-bottom: 2px solid #edf1e7;
+  margin-bottom: 18px;
+}
+
+.dashboard-shell.admin-dashboard h4 {
+  color: #315d40 !important;
+  font-size: 17px;
+  font-weight: 700;
+}
+
+.dashboard-shell.admin-dashboard p {
+  line-height: 1.7;
+}
+
+/* =========================================
+   15. ADMIN STATISTICS
+========================================= */
+
+.dashboard-shell.admin-dashboard > div:nth-child(2) > div {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 16px;
+}
+
+.dashboard-shell.admin-dashboard > div:nth-child(2) > div > div {
+  background: linear-gradient(145deg, #eaf3e4, #ffffff) !important;
+  border: 1px solid #dce8d5 !important;
+  border-radius: 15px !important;
+  padding: 23px !important;
+  min-height: 110px;
+  transition: 0.3s ease;
+}
+
+.dashboard-shell.admin-dashboard > div:nth-child(2) > div > div:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 25px rgba(23,61,45,0.12);
+}
+
+.dashboard-shell.admin-dashboard > div:nth-child(2) > div > div h2 {
+  color: var(--green-dark) !important;
+  font-size: 32px;
+  font-weight: 800;
+  margin-top: 8px;
+}
+
+/* =========================================
+   16. ADMIN FORMS
+========================================= */
+
+.dashboard-shell.admin-dashboard input:not([type="checkbox"]):not([type="radio"]),
+.dashboard-shell.admin-dashboard select,
+.dashboard-shell.admin-dashboard textarea {
+  width: 100%;
+  box-sizing: border-box;
+  background: #fbfcf9 !important;
+  border: 1px solid #dce6d6 !important;
+  border-radius: 9px !important;
+  padding: 13px !important;
+  margin: 8px 0 !important;
+  color: var(--text) !important;
+  outline: none;
+  transition: 0.2s;
+}
+
+.dashboard-shell.admin-dashboard input:focus,
+.dashboard-shell.admin-dashboard select:focus,
+.dashboard-shell.admin-dashboard textarea:focus {
+  border-color: #56815c !important;
+  box-shadow: 0 0 0 3px rgba(86,129,92,0.13);
+}
+
+.dashboard-shell.admin-dashboard input[type="checkbox"],
+.dashboard-shell.admin-dashboard input[type="radio"] {
+  accent-color: var(--green);
+}
+
+.dashboard-shell.admin-dashboard label {
+  color: #526653;
+  font-weight: 600;
+  font-size: 13px;
+}
+
+/* =========================================
+   17. ADMIN BUTTONS
+========================================= */
+
+.dashboard-shell.admin-dashboard button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 9px;
+  padding: 11px 19px;
+  margin: 6px 6px 6px 0;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.25s ease;
+}
+
+.dashboard-shell.admin-dashboard button:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 14px rgba(23,61,45,0.16);
+}
+
+.dashboard-shell.admin-dashboard button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* =========================================
+   18. MEAL PLAN MANAGEMENT
+========================================= */
+
+.dashboard-shell.admin-dashboard #admin-meal-plans {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+}
+
+.dashboard-shell.admin-dashboard #admin-meal-plans > div {
+  background: #fbfcf9 !important;
+  border: 1px solid #e3eadc !important;
+  border-radius: 14px !important;
+  padding: 20px !important;
+  margin: 14px 0 !important;
+  transition: 0.25s ease;
+}
+
+.dashboard-shell.admin-dashboard #admin-meal-plans > div:hover {
+  background: #f0f6e9 !important;
+  border-color: #b9cdb0 !important;
+  box-shadow: 0 7px 18px rgba(23,61,45,0.08);
+}
+
+.dashboard-shell.admin-dashboard #admin-meal-plans h4 {
+  margin-bottom: 8px;
+}
+
+/* =========================================
+   19. WEEKLY MENU MANAGEMENT
+========================================= */
+
+.dashboard-shell.admin-dashboard #admin-weekly-menu {
+  background: #ffffff !important;
+  border-radius: 18px !important;
+}
+
+.dashboard-shell.admin-dashboard #admin-weekly-menu > div {
+  background: #f7faf3 !important;
+  border: 1px solid #dce8d5 !important;
+  border-radius: 14px !important;
+  padding: 18px !important;
+  margin: 12px 0 !important;
+}
+
+.dashboard-shell.admin-dashboard #admin-weekly-menu img {
+  border-radius: 12px;
+  object-fit: cover;
+}
+
+/* =========================================
+   20. ADMIN TABLES
+========================================= */
+
+.dashboard-shell.admin-dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.dashboard-shell.admin-dashboard th {
+  background: #eaf2e5;
+  color: var(--green-dark);
+  padding: 14px;
+  text-align: left;
+  font-size: 12px;
+}
+
+.dashboard-shell.admin-dashboard td {
+  padding: 13px;
+  border-bottom: 1px solid #edf0e9;
+  font-size: 12px;
+  color: #526653;
+}
+
+.dashboard-shell.admin-dashboard tr:hover td {
+  background: #f8faf5;
+}
+
+/* =========================================
+   21. CUSTOMER DASHBOARD
+========================================= */
+
+.dashboard-shell:not(.admin-dashboard) {
+  max-width: 1250px;
+  width: 92%;
+  margin: 35px auto;
+  color: var(--text);
+}
+
+.dashboard-shell:not(.admin-dashboard) > div {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 15px;
+  padding: 22px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow);
+}
+
+.dashboard-shell:not(.admin-dashboard) h2,
+.dashboard-shell:not(.admin-dashboard) h3 {
+  color: var(--green-dark);
+}
+
+.dashboard-shell:not(.admin-dashboard) button {
+  background: var(--green);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-weight: 700;
+  transition: 0.2s;
+}
+
+.dashboard-shell:not(.admin-dashboard) button:hover {
+  background: var(--green-dark);
+}
+
+/* =========================================
+   22. GENERAL RESPONSIVE DESIGN
+========================================= */
+
+@media (max-width: 1000px) {
+  .header {
+    padding: 15px 4%;
+  }
+
+  .header nav {
+    gap: 15px;
+  }
+
+  .kitchen-grid,
+  .plan-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .dashboard-shell.admin-dashboard {
+    width: 96% !important;
+  }
+}
+
+@media (max-width: 750px) {
+  .header {
+    padding: 15px 4%;
+    height: auto;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .header nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 14px;
+    flex-wrap: wrap;
+  }
+
+  .header nav a {
+    font-size: 11px;
+  }
+
+  .hero {
+    min-height: 600px;
+  }
+
+  .hero-content {
+    width: 90%;
+  }
+
+  .hero h1 {
+    font-size: 48px;
+  }
+
+  .search-box {
+    flex-wrap: wrap;
+  }
+
+  .search-location {
+    flex-basis: 100%;
+  }
+
+  .meal-select {
+    flex: 1;
+  }
+
+  .search-box > button {
+    flex: 1;
+  }
+
+  .benefits {
+    grid-template-columns: repeat(2, 1fr);
+    padding: 25px;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .kitchen-grid,
+  .plan-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-image {
+    min-height: 250px;
+  }
+
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-shell.admin-dashboard {
+    width: 95% !important;
+    margin: 20px auto !important;
+  }
+
+  .dashboard-shell.admin-dashboard > div {
+    padding: 17px !important;
+  }
+
+  .dashboard-shell.admin-dashboard h3 {
+    font-size: 19px;
+  }
+
+  .dashboard-shell.admin-dashboard > div:first-child h2 {
+    font-size: 23px;
+  }
+}
+
+@media (max-width: 480px) {
+  .categories {
+    grid-template-columns: 1fr;
+  }
+
+  .footer {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits {
+    gap: 15px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+  }
+
+  .dashboard-shell.admin-dashboard > div:nth-child(2) > div {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .dashboard-shell.admin-dashboard table {
+    display: block;
+    overflow-x: auto;
+  }
+}
+
+
+/* =========================================
+   SMART TIFFIN DASHBOARD - NEW DESIGN
+========================================= */
+
+.dashboard-shell {
+  max-width: 1400px !important;
+  margin: 30px auto !important;
+  padding: 20px 28px !important;
+  color: #263b2b;
+  font-family: "DM Sans", sans-serif;
+}
+
+.dashboard-shell > div {
+  background: #ffffff !important;
+  border: 1px solid #e6eadf !important;
+  border-radius: 18px !important;
+  padding: 25px !important;
+  margin-bottom: 22px !important;
+  box-shadow: 0 5px 20px rgba(38, 59, 43, 0.06) !important;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dashboard-shell > div:hover {
+  box-shadow: 0 9px 25px rgba(38, 59, 43, 0.09) !important;
+}
+
+.dashboard-shell h2 {
+  color: #24452d;
+  font-size: 27px;
+  font-weight: 700;
+}
+
+.dashboard-shell h3 {
+  color: #294b32;
+  font-size: 21px;
+  margin-top: 0;
+  margin-bottom: 20px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #edf0e8;
+}
+
+.dashboard-shell h4 {
+  color: #385b3d;
+  font-size: 17px;
+  margin: 16px 0 12px;
+}
+
+.dashboard-shell p {
+  color: #667368;
+  line-height: 1.7;
+}
+
+.dashboard-shell input:not([type="checkbox"]),
+.dashboard-shell textarea,
+.dashboard-shell select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 13px 15px !important;
+  margin: 8px 0 !important;
+  border: 1px solid #dce5d8 !important;
+  border-radius: 10px !important;
+  background: #fbfcf9 !important;
+  color: #29452b;
+  font: inherit;
+  outline: none;
+  transition: border 0.2s, box-shadow 0.2s;
+}
+
+.dashboard-shell input:focus,
+.dashboard-shell textarea:focus,
+.dashboard-shell select:focus {
+  border-color: #54834e !important;
+  box-shadow: 0 0 0 3px rgba(84, 131, 78, 0.12);
+}
+
+.dashboard-shell button {
+  padding: 11px 18px !important;
+  border: none !important;
+  border-radius: 9px !important;
+  background: #426d42 !important;
+  color: white !important;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.2s ease;
+}
+
+.dashboard-shell button:hover {
+  background: #2f5634 !important;
+  transform: translateY(-1px);
+}
+
+.dashboard-shell button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.dashboard-shell button[style*="a32626"] {
+  background: #b94a48 !important;
+}
+
+.dashboard-shell button[style*="68745f"] {
+  background: #697b67 !important;
+}
+
+.dashboard-shell button[style*="a32626"]:hover {
+  background: #963b39 !important;
+}
+
+/* Admin statistics cards */
+.admin-dashboard > div:nth-child(2) > div > div {
+  background: linear-gradient(135deg, #f3f7ed, #eaf1e3) !important;
+  border: 1px solid #e1e9d9;
+  border-radius: 14px !important;
+  padding: 20px !important;
+  min-height: 105px;
+}
+
+.admin-dashboard > div:nth-child(2) > div > div b {
+  color: #54704e;
+  font-size: 13px;
+}
+
+.admin-dashboard > div:nth-child(2) > div > div h2 {
+  color: #294b32;
+  font-size: 30px;
+  margin: 12px 0 0;
+}
+
+/* Meal plan and menu sections */
+.admin-dashboard #admin-meal-plans,
+.admin-dashboard #admin-weekly-menu {
+  scroll-margin-top: 25px;
+}
+
+.admin-dashboard #admin-weekly-menu > div,
+.admin-dashboard #admin-weekly-menu form {
+  border-radius: 13px;
+}
+
+.admin-dashboard img {
+  border-radius: 12px !important;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.08);
+}
+
+/* Records */
+.dashboard-shell > div > div[style*="borderTop"] {
+  border-top: 1px solid #edf0e8 !important;
+  padding: 17px 10px !important;
+}
+
+.dashboard-shell label {
+  color: #425b43;
+  font-weight: 600;
+}
+
+.dashboard-shell input[type="checkbox"] {
+  accent-color: #426d42;
+  width: 16px;
+  height: 16px;
+}
+
+/* Mobile responsive */
+@media (max-width: 768px) {
+  .dashboard-shell {
+    padding: 12px !important;
+    margin: 12px auto !important;
+  }
+
+  .dashboard-shell > div {
+    padding: 17px !important;
+    border-radius: 14px !important;
+  }
+
+  .dashboard-shell h2 {
+    font-size: 22px;
+  }
+
+  .dashboard-shell h3 {
+    font-size: 19px;
+  }
+
+  .dashboard-shell button {
+    margin: 5px 3px !important;
+  }
+}
+/* Meal Plan Search */
+.meal-plan-search {
+  width: 100%;
+  max-width: 520px;
+  margin: 28px auto 15px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: #ffffff;
+  border: 1px solid #dce8d5;
+  border-radius: 40px;
+  padding: 5px 18px;
+  box-shadow: 0 8px 25px rgba(41, 69, 43, 0.08);
+  box-sizing: border-box;
+  transition: 0.3s ease;
+}
+
+.meal-plan-search:focus-within {
+  border-color: #789b62;
+  box-shadow: 0 8px 25px rgba(71, 107, 59, 0.16);
+}
+
+.meal-plan-search .search-icon {
+  font-size: 25px;
+  color: #638653;
+}
+
+.meal-plan-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  padding: 13px 0;
+  background: transparent;
+  font-size: 14px;
+  color: #29452b;
+}
+
+.meal-plan-search input::placeholder {
+  color: #999;
+}
+
+.meal-plan-search button {
+  border: none;
+  background: #edf3e9;
+  color: #476b3b;
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+.plan-result-count {
+  text-align: center;
+  color: #78945f;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+@media (max-width: 600px) {
+  .meal-plan-search {
+    margin: 20px auto;
+  }
+
+  .meal-plan-search input {
+    font-size: 12px;
+  }
+}

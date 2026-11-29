@@ -1,0 +1,21 @@
+SMARTTIFFIN — PROJECT 5 (KARTIK PATREKAR)
+
+1. Extract the ZIP and open the SmartTiffin_Project folder.
+2. Run database/schema.sql in MySQL Workbench.
+3. Backend: open PowerShell in backend and run:
+   powershell -ExecutionPolicy Bypass -File .\run-backend.ps1
+   Enter your MySQL username and password when prompted (password stays hidden).
+4. Frontend: open a SECOND PowerShell in frontend and run:
+   powershell -ExecutionPolicy Bypass -File .\run-frontend.ps1
+5. Open http://localhost:5173
+
+Demo users:
+Admin:    admin@smarttiffin.com / Admin@123
+Customer: customer@smarttiffin.com / Customer@123
+Kitchen:  kitchen@smarttiffin.com / Kitchen@123
+Delivery: delivery@smarttiffin.com / Delivery@123
+
+Keep the backend terminal open while using the website.
+The payment feature is simulated for the academic demo; it does not collect real money.
+Read README.md and README-START-HERE.txt for more detail. See docs/ for API notes,
+ER/use-case diagrams and manual test cases.
