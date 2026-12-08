@@ -14,4 +14,7 @@ WORKDIR /app
 
 COPY --from=build /app/target/*.jar app.jar
 
+# Add TiDB Cloud certificate truststore
+COPY certs/tidb-truststore.p12 /app/certs/tidb-truststore.p12
+
 CMD ["sh", "-c", "java -Dserver.port=${PORT:-8080} -jar app.jar"]
